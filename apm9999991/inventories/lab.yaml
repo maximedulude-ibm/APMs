@@ -2,7 +2,7 @@ lab:
   name: "APM9999991_lab"
   hosts:
     vault-lpars:
-      variables: "s4ll2iveadm0003.giolab.local: 10.200.51.35"
+      variables: "s4ll2iveadm0002.giolab.local: 10.200.51.34"
   groups:
     demo:
       hosts:
