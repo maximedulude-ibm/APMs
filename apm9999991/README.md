@@ -12,8 +12,8 @@ states.
 This APM's day two workspace calls `../modules/aap-platform-user` from the
 same `APMs` checkout. Bootstrap sets its AAP endpoint, generated
 `APM9999991_SHARED` organization administrator password, and IDs of the default
-project, inventory, and SCM credentials. Auto-apply is disabled so you can
-inspect each plan before applying.
+project, inventory, and SCM credentials. Every push to `APMs/main` queues a
+run in each active APM workspace, and a successful plan applies automatically.
 
 The Controller project `APM9999991_platform-controller` and the EDA
 project `APM9999991_SHARED` both clone the **whole** `APMs` repository from
@@ -71,8 +71,7 @@ activation.
 
 Add playbooks under `job-templates/playbooks/` and declarations under the
 other folders. YAML declarations and survey JSON are read by this folder's
-`main.tf` on the next HCP run. Commit to `main` to trigger that run; when
-auto-apply is off, review the plan and select **Apply**. Only `.yaml`
+`main.tf` on the next HCP run. Commit to `main` to trigger that run. Only `.yaml`
 declarations and `.json` surveys are read, so playbooks can use `.yml`.
 Never put passwords, keys, or tokens in Git.
 
